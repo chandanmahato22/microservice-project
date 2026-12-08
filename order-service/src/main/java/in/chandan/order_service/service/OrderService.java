@@ -20,7 +20,7 @@ import java.util.UUID;
 public class OrderService {
 
     private final OrderRepository orderRepository;
-    private final WebClient webClient;
+    private final WebClient.Builder webClientBuilder;
 
     public void placeOrder(OrdersRequest ordersRequest) {
         Orders orders = new Orders();
@@ -35,8 +35,8 @@ public class OrderService {
                 .toList();
 
 
-        InventoryResponse[] responses = webClient.get()
-                        .uri("http://localhost:8082/api/inventory",
+        InventoryResponse[] responses = webClientBuilder.build().get()
+                        .uri("http://inventory-service/api/inventory",
                                 uriBuider -> uriBuider.queryParam("skuCode", skuCodes).build())
                         .retrieve()
                         .bodyToMono(InventoryResponse[].class)
