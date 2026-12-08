@@ -14,16 +14,12 @@ import java.util.Optional;
 public class InventoryService {
     private final InventoryRepository inventoryRepository;
 
-//    public List<InventoryResponseDto> isInStock(List<String> skuCode){
-//        return inventoryRepository.findBySkuCodeIn(skuCode).stream()
-//                .map(inventory -> InventoryResponseDto.builder().
-//                        skuCode(inventory.getSkuCode())
-//                        .isInStock(inventory.getQuantity() > 0)
-//                        .build()).toList();
-//    }
-
-    public boolean isInStock(String skuCode){
-        return inventoryRepository.findBySkuCode(skuCode).isPresent() && inventoryRepository.findBySkuCode(skuCode)
-                .get().getQuantity() > 0;
+    public List<InventoryResponseDto> isInStock(List<String> skuCode){
+        return inventoryRepository.findBySkuCodeIn(skuCode).stream()
+                .map(inventory -> InventoryResponseDto.builder().
+                        skuCode(inventory.getSkuCode())
+                        .isInStock(inventory.getQuantity() > 0)
+                        .build()).toList();
     }
+
 }
